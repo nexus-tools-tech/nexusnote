@@ -44,6 +44,7 @@ jobs:
       - run: pnpm run hooks:test
       - run: pnpm --filter @nexus-note/desktop check
       - run: pnpm i18n:check
+      - run: pnpm prepare:pdfium
       - run: pnpm test
       - run: npx tsx scripts/check-gpl-boundary.ts
       - run: pnpm --filter @nexus-note/desktop build
@@ -66,8 +67,8 @@ jobs:
           workspaces: src-tauri
       - run: pnpm install --frozen-lockfile
       - run: pnpm prepare:pdfium
-      - run: cargo test --manifest-path src-tauri/Cargo.toml
       - run: pnpm --filter @nexus-note/desktop build
+      - run: cargo test --manifest-path src-tauri/Cargo.toml
       - run: npx tauri build --no-bundle
       - name: Scan release binary for commercial leaks
         shell: pwsh
