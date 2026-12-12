@@ -1,0 +1,55 @@
+<h1>LLM Plan Excerpt</h1>
+<h2>1. TaskCategory → Lane 映射</h2>
+<table>
+<thead>
+<tr>
+<th>TaskCategory</th>
+<th>Lane</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extraction</code></td>
+<td><strong>规划</strong></td>
+<td>信息提取</td>
+</tr>
+<tr>
+<td><code>planning</code></td>
+<td><strong>规划</strong></td>
+<td>结构/大纲规划</td>
+</tr>
+</tbody>
+</table>
+<p><strong>唯一 Chat 入口</strong>：<code>LLMService</code>（替代现有 <a href="services/llm/llmClient.ts">services/llm/llmClient.ts</a> + <a href="services/llm/modelStrategy.ts">services/llm/modelStrategy.ts</a>）</p>
+<h2>2. DeepSeek 集成</h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base URL</td>
+<td><code>https://api.deepseek.com</code></td>
+</tr>
+<tr>
+<td>Chat Endpoint</td>
+<td><code>POST /chat/completions</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-typescript">await fetch('https://api.deepseek.com/chat/completions', {
+  method: 'POST',
+});
+</code></pre>
+<hr />
+<blockquote>
+<p>引用块测试</p>
+</blockquote>
+<ul>
+<li>列表项一</li>
+<li>列表项二</li>
+</ul>

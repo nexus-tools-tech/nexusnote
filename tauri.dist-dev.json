@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicedoc/schemas/main/tauri-conf.schema.json",
+  "build": {
+    "devUrl": "http://127.0.0.1:12826",
+    "frontendDist": "../apps/desktop/dist",
+    "beforeDevCommand": "pnpm --filter @nexus-note/desktop dev:dist:serve"
+  }
+}

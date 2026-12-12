@@ -1,0 +1,23 @@
+pub mod ai_agent;
+
+pub mod agent;
+pub mod ai;
+pub mod chat_history;
+pub mod assets;
+pub mod cache;
+pub mod clipboard;
+pub mod crash_reporter;
+pub mod os_info;
+pub mod documents;
+pub mod export;
+pub mod file_association;
+pub mod fs;
+pub mod logging;
+pub mod protocol;
+pub mod render;
+pub mod search;
+pub mod secrets;
+pub mod settings;
+pub mod snapshots;
+pub mod startup;
+pub mod watch;

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicedoc/schemas/main/tauri-conf.schema.json",
+  "productName": "NexusNote",
+  "version": "0.1.9",
+  "identifier": "com.nexusnote.app",
+  "mainBinaryName": "NexusNote",
+  "build": {
+    "frontendDist": "../apps/desktop/dist",
+    "devUrl": "http://127.0.0.1:12826",
+    "beforeDevCommand": "pnpm --filter @nexus-note/desktop dev:dist:serve",
+    "beforeBuildCommand": "pnpm --filter @nexus-note/desktop build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "NexusNote",
+        "width": 1200,
+        "height": 800,
+        "maximized": true,
+        "visible": false,
+        "minWidth": 800,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": false,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data: blob:; font-src 'self' data:; worker-src 'self' blob:; frame-src 'self' about:; connect-src 'self' ipc: http://ipc.localhost",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPDATA/**",
+          "$APPLOCALDATA/**",
+          "$HOME/**",
+          "$DESKTOP/**",
+          "$DOCUMENT/**",
+          "$DOWNLOAD/**",
+          "$TEMP/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "macOS": {
+      "entitlements": "entitlements.plist"
+    },
+    "active": true,
+    "resources": [
+      "binaries/*"
+    ],
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "md",
+          "markdown",
+          "mdx"
+        ],
+        "name": "NexusNote.Markdown",
+        "description": "Markdown 文档 — NexusNote 全面文档中心",
+        "role": "Editor"
+      },
+      {
+        "ext": [
+          "pdf"
+        ],
+        "name": "NexusNote.PDF",
+        "description": "PDF 文档",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "txt",
+          "text",
+          "log"
+        ],
+        "name": "NexusNote.Text",
+        "description": "文本文档",
+        "role": "Editor"
+      },
+      {
+        "ext": [
+          "png",
+          "jpg",
+          "jpeg",
+          "gif",
+          "webp",
+          "svg",
+          "bmp",
+          "ico"
+        ],
+        "name": "NexusNote.Image",
+        "description": "图片",
+        "role": "Viewer"
+      }
+    ]
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "nexusnote"
+        ]
+      }
+    },
+    "shell": {
+      "open": true
+    }
+  }
+}

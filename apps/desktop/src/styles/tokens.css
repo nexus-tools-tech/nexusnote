@@ -1,0 +1,164 @@
+/* ══════════════════════════════════════════════════════════════════════
+   CSS Custom Properties — static fallback values
+
+   Overridden at runtime by:
+     theme.svelte.ts → injectTheme()        (--font-*, --scale-*)
+     theme.svelte.ts → injectWorkbenchTheme() (--wb-*, --md-*, --color-*)
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Typography (overridden at runtime) ──────────────────────────── */
+  --font-cjk:
+    'Segoe UI', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-latin: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-mono: Consolas, 'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --scale-h1: 2;
+  --scale-h2: 1.5;
+  --scale-h3: 1.25;
+  --scale-body: 14px;
+  --line-height: 1.5;
+  --layout-max-width: 980px;
+  --layout-padding-x: 32px;
+  --layout-padding-y: 32px;
+  --paragraph-spacing: 16px;
+
+  /* ── Markdown preview tokens (overridden at runtime) ─────────────── */
+  --md-font-family: var(--font-cjk);
+  --md-font-family-mono: var(--font-mono);
+  --md-font-size: 14px;
+  --md-mermaid-font-size: 13px;
+  /* Derived size scale — single source for all markdown surfaces */
+  --md-font-size-code: calc(var(--md-font-size) * 0.85);
+  --md-font-size-small: calc(var(--md-font-size) * 0.875);
+  --md-font-size-compact: calc(var(--md-font-size) * 12 / 14);
+  --md-font-size-ui: calc(var(--md-font-size) * 11 / 14);
+  --md-font-size-micro: calc(var(--md-font-size) * 10 / 14);
+  --md-font-size-badge: calc(var(--md-font-size) * 9 / 14);
+  --md-line-height: 22px;
+  --md-max-width: 980px;
+  --md-foreground: #24292f;
+  --md-link: #0969da;
+  --md-link-hover: #0969da;
+  --md-code-bg: rgba(175, 184, 193, 0.2);
+  --md-code-fg: #24292f;
+  --md-code-block-bg: #f6f8fa;
+  --md-code-block-padding: 16px;
+  --md-border: #d0d7de;
+  --md-table-header-bg: #f6f8fa;
+  --md-blockquote-border: #d0d7de;
+  --md-heading-border: #d0d7de;
+  --md-block-margin: 16px;
+  --md-heading-margin-top: 24px;
+  --md-heading-margin-bottom: 16px;
+  --md-h1-scale: 2;
+  --md-h2-scale: 1.5;
+  --md-h3-scale: 1.25;
+  --md-h4-scale: 1;
+  --md-h5-scale: 0.875;
+  --md-h6-scale: 0.85;
+
+  /* ── Colors — document/preview area (overridden at runtime) ──────── */
+  --color-bg: #ffffff;
+  --color-fg: #24292f;
+  --color-accent: #0969da;
+  --color-code-bg: rgba(175, 184, 193, 0.2);
+  --color-selection: #c7d2fe;
+  --color-sidebar-bg: #f6f8fa;
+  --color-sidebar-fg: #57606a;
+  --color-border: #d0d7de;
+  --color-math-bg: #f6f8fa;
+
+  --color-accent-hover: #0550ae;
+  --color-code-fg: #24292f;
+  --color-blockquote: #57606a;
+  --color-blockquote-border: #d0d7de;
+  --color-table-border: #d0d7de;
+  --color-table-stripe: transparent;
+  --color-table-header: #f6f8fa;
+  --color-heading-fg: #24292f;
+
+  /* ── Workbench — shell chrome (overridden at runtime) ────────────── */
+  --wb-background: #ffffff;
+  --wb-foreground: #1e1e1e;
+  --wb-border: #d4d4d4;
+
+  --wb-activitybar-background: #f3f3f3;
+  --wb-activitybar-foreground: #616161;
+  --wb-activitybar-active-border: #005fb8;
+
+  --wb-sidebar-background: #f3f3f3;
+  --wb-sidebar-foreground: #616161;
+
+  --wb-editor-background: #ffffff;
+  --wb-editor-foreground: #1e1e1e;
+  --wb-line-number-foreground: #237893;
+  --wb-line-number-active-foreground: #0b216f;
+
+  --wb-tab-strip-background: #f3f3f3;
+  --wb-tab-active-background: #ffffff;
+  --wb-tab-inactive-background: #f3f3f3;
+  --wb-tab-active-foreground: #333333;
+  --wb-tab-inactive-foreground: #616161;
+  --wb-tab-active-border: #e5e5e5;
+
+  --wb-statusbar-background: #007acc;
+  --wb-statusbar-foreground: #ffffff;
+
+  --wb-titlebar-background: #dddddd;
+  --wb-titlebar-foreground: #1e1e1e;
+
+  --wb-input-background: #ffffff;
+  --wb-input-foreground: #1e1e1e;
+  --wb-input-border: #d4d4d4;
+
+  --wb-editor-widget-background: #f3f3f3;
+  --wb-editor-widget-border: #c8c8c8;
+  --wb-text-blockquote-background: #f8f8f8;
+  --wb-text-blockquote-border: #e5e5e5;
+  --wb-chart-line: #cccccc;
+  --wb-charts-foreground: #1e1e1e;
+
+  --wb-list-hover-background: #e8e8e8;
+  --wb-list-active-selection-background: #e0e0e0;
+
+  --wb-accent: #005fb8;
+  --wb-accent-hover: #004e9a;
+
+  --wb-scrollbar-background: #f3f3f3;
+  --wb-scrollbar-thumb: #c1c1c1;
+  --wb-scrollbar-thumb-hover: #a1a1a1;
+
+  /* Panel / focus / menu — static fallbacks until injectWorkbenchTheme() runs */
+  --wb-panel-background: #f3f3f3;
+  --wb-panel-border: #d4d4d4;
+  --wb-focus-border: #005fb8;
+  --wb-menu-background: #ffffff;
+  --wb-statusbar-item-hover: rgba(255, 255, 255, 0.12);
+  --wb-chat-user-background: #f3f3f3;
+  --wb-chat-code-background: #f6f8fa;
+  --wb-chat-code-border: #d0d7de;
+  --wb-error-background: #fff5f5;
+  --wb-error-foreground: #cf222e;
+  --wb-error-border: #ff8182;
+
+  --wb-doc-accent: #0969da;
+  --wb-doc-accent-hover: #0550ae;
+  --wb-doc-selection: #c7d2fe;
+
+  color-scheme: light;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--wb-scrollbar-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--wb-scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wb-scrollbar-thumb-hover);
+}

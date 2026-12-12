@@ -1,0 +1,258 @@
+{
+  "description": "Machine-readable parser divergence registry between Lezer and comrak",
+  "lastUpdated": "2026-06-11",
+  "features": [
+    {
+      "id": "atx-headings",
+      "name": "ATX Headings",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Hide # markers, style content",
+      "exportBehavior": "<h1>-<h6>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "setext-headings",
+      "name": "Setext Headings",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Style content, hide underline",
+      "exportBehavior": "<h1>-<h2>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "emphasis",
+      "name": "Emphasis",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Hide * delimiters, style content",
+      "exportBehavior": "<em>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "strong",
+      "name": "Strong",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Hide **, style content",
+      "exportBehavior": "<strong>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "strikethrough",
+      "name": "Strikethrough",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Hide ~~, style content",
+      "exportBehavior": "<del>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "inline-code",
+      "name": "Inline Code",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Hide backticks, style content",
+      "exportBehavior": "<code>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "fenced-code",
+      "name": "Fenced Code",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Replace with CodeBlockWidget",
+      "exportBehavior": "<pre><code>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Hide [] and (url), style content",
+      "exportBehavior": "<a href>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "image",
+      "name": "Image",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Replace with ImageWidget",
+      "exportBehavior": "<img>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "horizontal-rule",
+      "name": "Horizontal Rule",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Replace with DividerWidget",
+      "exportBehavior": "<hr>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "blockquote",
+      "name": "Blockquote",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Apply CSS decoration",
+      "exportBehavior": "<blockquote>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "list-items",
+      "name": "List Items",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Style list markers",
+      "exportBehavior": "<ul><li> / <ol><li>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "task-list",
+      "name": "Task List",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Replace with TaskCheckboxWidget",
+      "exportBehavior": "<input type=\"checkbox\">",
+      "status": "mustMatch"
+    },
+    {
+      "id": "html-block",
+      "name": "HTML Block",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Apply CSS decoration (NOT raw HTML)",
+      "exportBehavior": "Raw HTML pass-through",
+      "status": "lezerOnly"
+    },
+    {
+      "id": "inline-html",
+      "name": "Inline HTML",
+      "lezerSupport": "partial",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Basic tag detection",
+      "exportBehavior": "Full inline HTML",
+      "status": "lezerLimited"
+    },
+    {
+      "id": "tables-gfm",
+      "name": "Tables (GFM)",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Replace with TableWidget",
+      "exportBehavior": "<table>",
+      "status": "mustMatch"
+    },
+    {
+      "id": "footnote",
+      "name": "Footnote [^1]",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Lezer parser + FootnoteRefWidget/FootnoteDefWidget",
+      "exportBehavior": "<section class=\"footnotes\">",
+      "status": "mustMatch"
+    },
+    {
+      "id": "tilde-strikethrough",
+      "name": "Strikethrough ~single~",
+      "lezerSupport": "partial",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Double-tilde ~~handled via native Lezer; single-tilde limited",
+      "exportBehavior": "<del>",
+      "status": "lezerLimited"
+    },
+    {
+      "id": "autolink",
+      "name": "Autolink",
+      "lezerSupport": "partial",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Basic detection",
+      "exportBehavior": "<a href>",
+      "status": "lezerLimited"
+    },
+    {
+      "id": "math",
+      "name": "Math $...$ / $$...$$",
+      "lezerSupport": "native",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Lezer parser (MathInline/MathDisplay) + MathWidget with KaTeX Worker",
+      "exportBehavior": "KaTeX CSS classes in comrak output; offline bundle in export HTML",
+      "status": "mustMatch"
+    },
+    {
+      "id": "wiki-link",
+      "name": "Wiki Link [[target]]",
+      "lezerSupport": "none",
+      "comrakSupport": "none",
+      "livePreviewBehavior": "Lezer fallback to Link node + render-wikilinks.ts",
+      "exportBehavior": "N/A",
+      "status": "plugin"
+    },
+    {
+      "id": "mermaid",
+      "name": "Mermaid ```mermaid```",
+      "lezerSupport": "none",
+      "comrakSupport": "none",
+      "livePreviewBehavior": "FencedCode node + MermaidWidget (render-mermaid.ts)",
+      "exportBehavior": "N/A (custom)",
+      "status": "plugin"
+    },
+    {
+      "id": "definition-list",
+      "name": "Definition List",
+      "lezerSupport": "none",
+      "comrakSupport": "partial",
+      "livePreviewBehavior": "Not rendered",
+      "exportBehavior": "Not enabled",
+      "status": "unused"
+    },
+    {
+      "id": "table-of-contents",
+      "name": "Table of Contents",
+      "lezerSupport": "none",
+      "comrakSupport": "native",
+      "livePreviewBehavior": "Not rendered",
+      "exportBehavior": "Not enabled",
+      "status": "unused"
+    },
+    {
+      "id": "citation",
+      "name": "Citation @key / [@key]",
+      "lezerSupport": "native",
+      "comrakSupport": "none",
+      "livePreviewBehavior": "Lezer parser + CitationWidget (AGPL-safe preview-only placeholder)",
+      "exportBehavior": "Pandoc/citeproc sidecar post-processing",
+      "status": "lezerOnly"
+    },
+    {
+      "id": "pandoc-div-span",
+      "name": "Pandoc Div ::: and Span [...]",
+      "lezerSupport": "native",
+      "comrakSupport": "none",
+      "livePreviewBehavior": "Lezer parser + styled container Widget with attributes",
+      "exportBehavior": "Raw text passthrough (Phase 5 post-processing)",
+      "status": "lezerOnly"
+    },
+    {
+      "id": "pandoc-grid-table",
+      "name": "Pandoc Grid Table",
+      "lezerSupport": "native",
+      "comrakSupport": "none",
+      "livePreviewBehavior": "Lezer parser + EditableTableWidget",
+      "exportBehavior": "Raw text passthrough (Phase 5 post-processing)",
+      "status": "lezerOnly"
+    },
+    {
+      "id": "yaml-frontmatter",
+      "name": "YAML Frontmatter Block",
+      "lezerSupport": "native",
+      "comrakSupport": "none",
+      "livePreviewBehavior": "Lezer parser + foldable block Widget",
+      "exportBehavior": "Stripped from output",
+      "status": "lezerOnly"
+    }
+  ]
+}

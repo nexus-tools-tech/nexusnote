@@ -1,0 +1,142 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Editor Chrome — CM6 gutter, cursor, selection, fold, and syntax
+   Consumes --color-* and --wb-* CSS custom properties for theming.
+   ──────────────────────────────────────────────────────────────────────
+   状态（Milkdown swap 后）：CM6 样式仅服务纯文本/代码 TextViewer。
+   所有 `.cm-*` 规则限定在 `.text-viewer` 之下，不得泄漏进 Milkdown
+   Crepe 的代码块内层编辑器（同样是 CM6 类名）。
+   Markdown WYSIWYG 走 `packages/nexus-engine/crepe-host.css`。
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Editor container ──────────────────────────────────────────────── */
+
+.editor-container {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.text-viewer .cm-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  font-size: var(--scale-body);
+  line-height: var(--line-height);
+}
+
+.text-viewer .cm-editor.cm-focused {
+  outline: none;
+}
+
+.text-viewer .cm-editor .cm-content:focus {
+  outline: none;
+}
+
+
+.text-viewer .cm-editor .cm-scroller {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: auto;
+  overflow-y: scroll;
+  font-family: var(--font-latin);
+  scrollbar-gutter: stable both-edges;
+  scrollbar-color: var(--wb-scrollbar-thumb, #c1c1c1) var(--wb-scrollbar-background, #f3f3f3);
+  scrollbar-width: thin;
+  -ms-overflow-style: scrollbar;
+}
+
+.text-viewer .cm-editor .cm-scroller::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.text-viewer .cm-editor .cm-scroller::-webkit-scrollbar-thumb {
+  background: var(--wb-scrollbar-thumb, #c1c1c1);
+  border-radius: 5px;
+}
+
+.text-viewer .cm-editor .cm-scroller::-webkit-scrollbar-thumb:hover {
+  background: var(--wb-scrollbar-thumb-hover, #a1a1a1);
+}
+
+.text-viewer .cm-editor .cm-scroller::-webkit-scrollbar-track {
+  background: var(--wb-scrollbar-background, #f3f3f3);
+}
+
+.text-viewer .cm-editor .cm-content {
+  max-width: var(--md-max-width, var(--layout-max-width));
+  margin: 0 auto;
+  padding: var(--layout-padding-y, 32px) var(--layout-padding-x, 32px);
+  color: var(--md-foreground, var(--color-fg));
+  caret-color: var(--md-link, var(--color-accent));
+  box-sizing: content-box;
+}
+
+.text-viewer .cm-editor .cm-line {
+  color: var(--color-fg);
+  word-break: break-word;
+  overflow-wrap: break-word;
+  padding: 0;
+}
+
+/* ── Gutters (line numbers) ────────────────────────────────────────── */
+
+.text-viewer .cm-editor .cm-gutters {
+  border-right: 1px solid var(--wb-border, var(--color-border));
+  background-color: var(--wb-editor-background, var(--color-bg)) !important;
+  color: var(--wb-line-number-foreground, var(--wb-sidebar-foreground, var(--color-sidebar-fg)));
+  font-size: 0.82em;
+  font-family: var(--font-mono);
+  padding-right: 8px;
+  user-select: none;
+}
+
+.text-viewer .cm-editor .cm-gutterElement {
+  line-height: var(--line-height);
+}
+
+.text-viewer .cm-editor .cm-activeLineGutter {
+  color: var(--wb-line-number-active-foreground, var(--wb-doc-accent, var(--md-link)));
+  background-color: transparent;
+}
+
+/* ── Active line ───────────────────────────────────────────────────── */
+
+.text-viewer .cm-editor .cm-activeLine {
+  background-color: color-mix(in srgb, var(--wb-accent, #007acc) 8%, transparent);
+}
+
+/* ── Selection ──────────────────────────────────────────────────────── */
+
+.text-viewer .cm-editor .cm-selectionBackground,
+.text-viewer .cm-editor.cm-focused .cm-selectionBackground {
+  background-color: var(--color-selection) !important;
+}
+
+/* ── Cursor ─────────────────────────────────────────────────────────── */
+
+.text-viewer .cm-editor .cm-cursor {
+  border-left: 2px solid var(--wb-doc-accent, var(--md-link));
+}
+
+/* ── Plain Text / Code Viewer Content & Scroller ───────────────────── */
+
+.text-viewer .cm-editor .cm-scroller {
+  font-family: var(--font-mono);
+}
+.text-viewer .cm-editor .cm-line {
+  color: var(--wb-editor-foreground, var(--color-fg));
+}
+.text-viewer .cm-editor .cm-content {
+  font-size: calc(var(--scale-body) * 0.93);
+  padding: calc(var(--layout-padding-y, 32px) / 2) calc(var(--layout-padding-x, 32px) / 2);
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}

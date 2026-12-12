@@ -1,0 +1,9 @@
+#!/bin/sh
+# NexusNote secret guard — installed via pnpm install (prepare → core.hooksPath)
+# Fires on normal `git commit`. No extra command required.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: node must be on PATH" >&2
+  exit 1
+fi
+exec node scripts/hooks/pre-commit-secrets.mjs

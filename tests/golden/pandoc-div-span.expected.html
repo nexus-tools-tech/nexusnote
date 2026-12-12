@@ -1,0 +1,20 @@
+<h1>Pandoc Div and Span Test</h1>
+<h2>Fenced Divs</h2>
+<p>::: {.note #important-note}</p>
+<p>This is a note inside a fenced div.
+It can span multiple paragraphs.</p>
+<p>And this is another paragraph within the same div.
+:::</p>
+<p>::: {.warning}</p>
+<p><strong>Warning:</strong> This is a warning div with <strong>bold</strong> text.
+:::</p>
+<p>::: {.example}</p>
+<p>An example div with <code>inline code</code>.
+:::</p>
+<h2>Inline Spans</h2>
+<p>This is [regular text]{.highlight} with a span.</p>
+<p>Some [blue text]{style="color: blue"} inline.</p>
+<h2>Div with attributes</h2>
+<p>::: {#main-content .container role="main"}</p>
+<p>Primary content goes here.
+:::</p>

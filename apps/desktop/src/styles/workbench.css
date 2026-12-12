@@ -1,0 +1,440 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Workbench — shell component styles
+   
+   Consumes --wb-* tokens for the VS Code-style app shell.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Base */
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-latin, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-size: 13px;
+  color: var(--wb-editor-foreground);
+  background-color: var(--wb-editor-background);
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: var(--app-height, 100%);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── App Shell Grid ─────────────────────────────────────────────────── */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: var(--app-height, 100%);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workbench {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.workbench-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ── Title Bar ──────────────────────────────────────────────────────── */
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 8px;
+  flex-shrink: 0;
+  user-select: none;
+  background: var(--wb-titlebar-background);
+  color: var(--wb-titlebar-foreground);
+  gap: 0;
+  position: relative;
+  z-index: 40;
+  isolation: isolate;
+}
+
+/*
+ * Interactive chrome must NEVER participate in window drag.
+ * Do not use -webkit-app-region: drag here — it fights Tauri's
+ * data-tauri-drag-region on WebView2 and intermittently eats clicks.
+ */
+.titlebar-interactive,
+.titlebar-left,
+.titlebar-right,
+.titlebar-account,
+.titlebar-center,
+.win-controls {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.titlebar-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.titlebar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0 6px 0 2px;
+  flex-shrink: 0;
+}
+
+/* Drag ONLY via data-tauri-drag-region on this empty strip (set in TitleBar). */
+.titlebar-drag {
+  flex: 1;
+  height: 100%;
+  min-width: 8px;
+  position: relative;
+  z-index: 0;
+}
+
+.titlebar-drag-grow {
+  min-width: 0;
+}
+
+.titlebar-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-right: -4px;
+}
+
+.titlebar-account {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 2px;
+}
+
+.titlebar button,
+.titlebar .icon-btn,
+.titlebar .win-control,
+.titlebar .menubar-item,
+.titlebar .update-btn,
+.titlebar .titlebar-sign-in-btn,
+.titlebar .account-btn {
+  -webkit-app-region: no-drag !important;
+  app-region: no-drag !important;
+  pointer-events: auto !important;
+}
+
+/* Title bar sign-in — global styles so Tauri drag-region / scoped CSS cannot hide text */
+.titlebar-sign-in-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  min-width: 72px;
+  padding: 0 10px;
+  margin: 0;
+  border: 1px solid var(--wb-accent);
+  border-radius: 4px;
+  background: var(--wb-accent);
+  color: #ffffff;
+  font-family: var(--font-latin, 'Segoe UI', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+  -webkit-user-select: none;
+  user-select: none;
+  position: relative;
+  z-index: 20;
+}
+
+.titlebar-sign-in-btn:hover {
+  background: var(--wb-accent-hover);
+  border-color: var(--wb-accent-hover);
+}
+
+.titlebar-sign-in-btn .codicon,
+.titlebar-sign-in-btn svg {
+  color: #ffffff;
+  fill: currentColor;
+  opacity: 0.95;
+}
+
+.titlebar-sign-in-label {
+  color: #ffffff;
+}
+
+.win-controls {
+  display: flex;
+  align-items: stretch;
+  height: 32px;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+.win-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--wb-titlebar-foreground, inherit);
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+  position: relative;
+  z-index: 30;
+  -webkit-app-region: no-drag !important;
+  app-region: no-drag !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+}
+
+.win-control svg {
+  pointer-events: none;
+}
+
+.win-control:hover {
+  opacity: 1;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.win-control-close:hover {
+  background: #e81123;
+  color: #ffffff;
+}
+
+/* ── Activity Bar ───────────────────────────────────────────────────── */
+
+.activity-bar {
+  display: flex;
+  flex-direction: column;
+  width: var(--activity-bar-width, 36px);
+  min-width: var(--activity-bar-width, 36px);
+  align-items: center;
+  padding-top: 6px;
+  gap: 2px;
+  background: var(--wb-activitybar-background);
+  color: var(--wb-activitybar-foreground);
+  flex-shrink: 0;
+  user-select: none;
+  position: relative;
+  z-index: 12;
+  isolation: isolate;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  pointer-events: auto;
+  border-right: 1px solid var(--wb-border);
+}
+
+.activity-bar-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--activity-bar-width, 36px);
+  height: var(--activity-bar-width, 36px);
+  border: none;
+  background: transparent;
+  color: var(--wb-activitybar-foreground);
+  cursor: pointer;
+  opacity: 0.6;
+  position: relative;
+  transition: opacity 0.15s;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.activity-bar-item:hover {
+  opacity: 0.9;
+}
+
+.activity-bar-item.active {
+  opacity: 1;
+}
+
+.activity-bar-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--wb-activitybar-active-border);
+  border-radius: 0 1px 1px 0;
+}
+
+/* ── Primary Sidebar ────────────────────────────────────────────────── */
+
+.primary-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--wb-sidebar-background);
+  color: var(--wb-sidebar-foreground);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+  padding: 0;
+}
+
+/* ── Editor Group ───────────────────────────────────────────────────── */
+
+.editor-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.editor-breadcrumb {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--wb-sidebar-foreground, var(--color-sidebar-fg));
+  background: var(--wb-editor-background);
+  border-bottom: 1px solid var(--wb-border);
+  flex-shrink: 0;
+  gap: 4px;
+  opacity: 0.7;
+}
+
+.editor-breadcrumb-sep {
+  opacity: 0.4;
+  margin: 0 2px;
+}
+
+.editor-chrome {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Status Bar ─────────────────────────────────────────────────────── */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  padding: 0 10px;
+  flex-shrink: 0;
+  font-size: 12px;
+  user-select: none;
+  background: var(--wb-statusbar-background);
+  color: var(--wb-statusbar-foreground);
+  gap: 8px;
+}
+
+.statusbar-left,
+.statusbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusbar-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border-radius: 3px;
+  opacity: 0.85;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+}
+
+.statusbar-item:hover {
+  opacity: 1;
+  background: var(--wb-statusbar-item-hover);
+}
+
+/* ── Animations ──────────────────────────────────────────────────────── */
+
+@keyframes slide-up-subtle {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-up-subtle {
+  animation: slide-up-subtle 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-up-subtle {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

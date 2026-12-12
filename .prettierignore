@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+**/dist/
+src-tauri/target/
+pnpm-lock.yaml
+
+# Large generated fixtures — formatting is meaningless and OOMs CI
+tests/golden/large-*.md
+
+# Golden fixtures — formatting changes table alignment and breaks tests
+tests/golden/*.md
+
+# Golden HTML baselines must match comrak output byte-for-byte
+tests/golden/**/*.expected.html
+tests/golden/snapshots/
+
+# Third-party vendored code
+third-party-code/
+src-tauri/resources/katex/
+
+# Tauri config — hand-edited structure; Prettier re-wrap breaks CI on bundle arrays
+src-tauri/tauri.conf.json
+tauri.updater.conf.json

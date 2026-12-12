@@ -1,0 +1,31 @@
+/* Shell design tokens — spacing, radius, icon sizes */
+
+:root {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+
+  --icon-size-xs: 12px;
+  --icon-size-sm: 14px;
+  --icon-size-md: 16px;
+  --icon-size-lg: 20px;
+  --icon-stroke: 1;
+
+  --activity-bar-width: 36px;
+}
+
+.codicon {
+  font-size: var(--icon-size-md, 16px);
+  color: currentColor;
+  line-height: 1;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,16 @@
+# Git archive — exclude secrets from `git archive` exports
+.env export-ignore
+.env.* export-ignore
+.env.example -export-ignore
+signing/*.key export-ignore
+signing/*.key.pub export-ignore
+tauri.updater.conf.json export-ignore
+tauri.store.conf.json export-ignore
+apps/desktop/dist export-ignore
+dist export-ignore
+release-assets export-ignore
+credentials.json export-ignore
+.claude export-ignore
+
+# Hook scripts must stay LF so Git for Windows can exec them
+.githooks/* text eol=lf

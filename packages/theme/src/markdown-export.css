@@ -1,0 +1,243 @@
+/**
+ * Shared markdown export/screen stylesheet — VS Code aligned.
+ * Used by: export HTML (Rust), print.css screen rules.
+ */
+
+:root,
+.export-theme-light {
+  --md-font-family: var(
+    --font-cjk,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Helvetica,
+    Arial,
+    sans-serif
+  );
+  --md-font-family-mono: var(
+    --font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    'Liberation Mono',
+    monospace
+  );
+  --md-font-size: 14px;
+  --md-font-size-code: calc(var(--md-font-size) * 0.85);
+  --md-font-size-small: calc(var(--md-font-size) * 0.875);
+  --md-font-size-compact: calc(var(--md-font-size) * 12 / 14);
+  --md-font-size-ui: calc(var(--md-font-size) * 11 / 14);
+  --md-font-size-micro: calc(var(--md-font-size) * 10 / 14);
+  --md-font-size-badge: calc(var(--md-font-size) * 9 / 14);
+  --md-line-height: 22px;
+  --md-h1-scale: 2;
+  --md-h2-scale: 1.5;
+  --md-h3-scale: 1.25;
+  --md-h4-scale: 1;
+  --md-h5-scale: 0.875;
+  --md-h6-scale: 0.85;
+  --md-max-width: 980px;
+  --md-foreground: #24292f;
+  --md-link: #0969da;
+  --md-link-hover: #0969da;
+  --md-code-bg: rgba(175, 184, 193, 0.2);
+  --md-code-fg: #24292f;
+  --md-code-block-bg: #f6f8fa;
+  --md-border: #d0d7de;
+  --md-table-header-bg: #f6f8fa;
+  --md-blockquote-border: #d0d7de;
+  --md-heading-border: #d0d7de;
+  --md-block-margin: 16px;
+  --md-heading-margin-top: 24px;
+  --md-heading-margin-bottom: 16px;
+  --md-h1-scale: 2;
+  --md-h2-scale: 1.5;
+  --md-h3-scale: 1.25;
+  --md-h4-scale: 1;
+  --md-h5-scale: 0.875;
+  --md-h6-scale: 0.85;
+}
+
+.export-theme-dark {
+  --md-foreground: #e6edf3;
+  --md-link: #4493f8;
+  --md-link-hover: #4493f8;
+  --md-code-bg: rgba(110, 118, 129, 0.4);
+  --md-code-fg: #e6edf3;
+  --md-code-block-bg: #161b22;
+  --md-border: #30363d;
+  --md-table-header-bg: #161b22;
+  --md-blockquote-border: #30363d;
+  --md-heading-border: #30363d;
+}
+
+.export-body.export-theme-dark {
+  background: #0d1117;
+  color: var(--md-foreground, #e6edf3);
+}
+
+.export-body,
+body {
+  font-family: var(--md-font-family, var(--font-cjk));
+  font-size: var(--md-font-size, 14px);
+  line-height: var(--md-line-height, 22px);
+  color: var(--md-foreground, #24292f);
+  max-width: var(--md-max-width, 980px);
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.export-body h1,
+h1 {
+  font-size: calc(var(--md-font-size, 14px) * var(--md-h1-scale, 2));
+  font-weight: 600;
+  margin: 24px 0 16px;
+  color: var(--md-foreground, #24292f);
+}
+
+.export-body h2,
+h2 {
+  font-size: calc(var(--md-font-size, 14px) * var(--md-h2-scale, 1.5));
+  font-weight: 600;
+  margin: 24px 0 16px;
+  color: var(--md-foreground, #24292f);
+}
+
+.export-body h3,
+h3 {
+  font-size: calc(var(--md-font-size, 14px) * var(--md-h3-scale, 1.25));
+  font-weight: 600;
+  margin: 24px 0 16px;
+}
+.export-body h4,
+h4 {
+  font-size: calc(var(--md-font-size, 14px) * var(--md-h4-scale, 1));
+  font-weight: 600;
+  margin: 24px 0 16px;
+}
+.export-body h5,
+h5 {
+  font-size: calc(var(--md-font-size, 14px) * var(--md-h5-scale, 0.875));
+  font-weight: 600;
+  margin: 24px 0 16px;
+}
+.export-body h6,
+h6 {
+  font-size: calc(var(--md-font-size, 14px) * var(--md-h6-scale, 0.85));
+  font-weight: 600;
+  margin: 24px 0 16px;
+}
+
+.export-body p,
+p {
+  margin: 0 0 16px;
+}
+
+.export-body a,
+a {
+  color: var(--md-link, #0969da);
+  text-decoration: none;
+}
+
+.export-body a:hover,
+a:hover {
+  text-decoration: underline;
+}
+
+.export-body code,
+code {
+  font-family: var(--md-font-family-mono, var(--font-mono));
+  font-size: 0.85em;
+  background: var(--md-code-bg, rgba(175, 184, 193, 0.2));
+  border-radius: 6px;
+  padding: 0.2em 0.4em;
+}
+
+.export-body pre,
+pre {
+  background: var(--md-code-block-bg, #f6f8fa);
+  border-radius: 6px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--md-font-family-mono, var(--font-mono));
+  font-size: var(--md-font-size-code, calc(var(--md-font-size, 14px) * 0.85));
+  line-height: 1.45;
+  margin: 16px 0;
+}
+
+.export-body pre code,
+pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.export-body table,
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+}
+
+.export-body th,
+.export-body td,
+th,
+td {
+  border: 1px solid var(--md-border, #d0d7de);
+  padding: 5px 10px;
+  text-align: left;
+}
+
+.export-body tbody td,
+tbody td {
+  background: transparent;
+}
+
+.export-body th,
+th {
+  background: var(--md-table-header-bg, #f6f8fa);
+  font-weight: 600;
+}
+
+.export-body blockquote,
+blockquote {
+  border-left: 4px solid var(--md-blockquote-border, #d0d7de);
+  padding-left: 16px;
+  margin: 16px 0;
+  color: var(--md-foreground, #24292f);
+}
+
+.export-body hr,
+hr {
+  border: none;
+  border-top: 1px solid var(--md-border, #d0d7de);
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.export-body img,
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.export-body ul,
+.export-body ol,
+ul,
+ol {
+  padding-left: 2em;
+  margin: 0 0 16px;
+}
+
+.export-body .katex-display {
+  display: block;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.export-body .katex-inline {
+  display: inline;
+}

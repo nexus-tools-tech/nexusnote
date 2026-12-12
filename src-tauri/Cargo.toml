@@ -1,0 +1,70 @@
+[package]
+name = "nexusnote"
+version = "0.1.9"
+description = "NexusNote — a high-performance local-first Markdown document center built with Tauri v2"
+authors = ["NexusNote contributors"]
+edition = "2021"
+license = "Apache-2.0"
+
+[[bin]]
+name = "NexusNote"
+path = "src/main.rs"
+
+[lib]
+name = "nexusnote_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-process = "2"
+tauri-plugin-store = "2"
+tauri-plugin-deep-link = "2"
+tauri-plugin-single-instance = "2"
+sha2 = "0.10"
+hex = "0.4"
+hostname = "0.4"
+arboard = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+thiserror = "2"
+comrak = "0.29"
+notify = { version = "7", features = ["macos_fsevent"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+tempfile = "3"
+xxhash-rust = { version = "0.8", features = ["xxh64", "xxh3"] }
+walkdir = "2"
+glob = "0.3"
+regex = "1"
+keyring = { version = "3", features = ["windows-native", "apple-native", "linux-native"] }
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+futures-util = "0.3"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender = "0.2"
+infer = "0.19"
+lopdf = "0.34"
+image = { version = "0.25", features = ["webp"] }
+encoding_rs = "0.8"
+chardetng = "0.1"
+pdfium-render = { version = "0.8", default-features = false, features = ["pdfium_6721", "image_025", "thread_safe"] }
+kamadak-exif = "0.5"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+
+
+[features]
+default = ["custom-protocol", "standalone"]
+custom-protocol = ["tauri/custom-protocol"]
+standalone = []

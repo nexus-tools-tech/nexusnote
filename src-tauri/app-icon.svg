@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <!--
+    NexusNote icon — 2×2 format grid (MD / PDF / Image / Text)
+    Safe zone: ~14% padding so the grid stays legible at 16–32px taskbar sizes.
+  -->
+  <defs>
+    <filter id="soft-shadow" x="-6%" y="-4%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Outer card: full-bleed squircle (Windows / macOS app icon proportion) -->
+  <rect
+    x="8"
+    y="8"
+    width="496"
+    height="496"
+    rx="112"
+    fill="#FFFFFF"
+    stroke="#D1D5DB"
+    stroke-width="8"
+    filter="url(#soft-shadow)"
+  />
+
+  <!-- 2×2 grid: 368×368 area, 72px inset, 24px gutters -->
+  <rect x="72" y="72" width="172" height="172" rx="36" fill="#0969DA"/>
+  <rect x="268" y="72" width="172" height="172" rx="36" fill="#CF222E"/>
+  <rect x="72" y="268" width="172" height="172" rx="36" fill="#8250DF"/>
+  <rect x="268" y="268" width="172" height="172" rx="36" fill="#4B5563"/>
+</svg>

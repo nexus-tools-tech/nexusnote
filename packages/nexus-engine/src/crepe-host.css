@@ -1,0 +1,1070 @@
+/* Crepe component styles FIRST (code block, toolbar, table, block-edit,
+   image-block, latex, link-tooltip, AI/diff, cursor, placeholder, …),
+   then the classic palette variables — same order as the official
+   storybook `wrapInShadow([all, style])` setup. Importing only
+   classic.css leaves every component UI unstyled (native select + Copy
+   button stacked vertically, invisible toolbar/slash menu). */
+@import '@milkdown/crepe/theme/common/style.css';
+@import '@milkdown/crepe/theme/classic.css';
+/* KaTeX fonts/rendering for the Latex feature (katexOptions alone is not
+   enough — without this the math output is unstyled/broken). */
+@import 'katex/dist/katex.min.css';
+
+/* ── Cursor / VS Code Preview palette (display-only) ──────────────
+   Upstream classic.css is a warm-paper theme (beige bg, brown primary,
+   red inline code, serif titles). Cursor / VS Code preview is GitHub
+   Primer cold-white minimal. Remap here so the live editor reads like
+   Cursor while keeping every DOM / behavior bit upstream. */
+.md-crepe-host .milkdown {
+  --crepe-color-background: #ffffff;
+  --crepe-color-on-background: #24292f;
+  --crepe-color-surface: #f6f8fa;
+  --crepe-color-surface-low: #eaeef2;
+  --crepe-color-on-surface: #24292f;
+  --crepe-color-on-surface-variant: #57606a;
+  --crepe-color-outline: #d0d7de;
+  --crepe-color-primary: #0969da;
+  --crepe-color-secondary: #eaeef2;
+  --crepe-color-on-secondary: #24292f;
+  --crepe-color-inverse: #24292f;
+  --crepe-color-on-inverse: #ffffff;
+  --crepe-color-inline-code: #24292f;
+  --crepe-color-error: #b91c1c;
+  --crepe-color-hover: #f6f8fa;
+  --crepe-color-selected: #c6e1ff;
+  --crepe-color-inline-area: rgba(175, 184, 193, 0.2);
+
+  --crepe-base-font-size: 14px;
+  --crepe-font-title:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif;
+  --crepe-font-default:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif;
+  --crepe-font-code:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'JetBrains Mono', 'Noto Sans SC',
+    monospace;
+
+  --crepe-shadow-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.12), 0px 1px 2px 0px rgba(0, 0, 0, 0.2);
+  --crepe-shadow-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.12), 0px 1px 2px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* Crepe ships its dark palette as a second `.milkdown`-scoped stylesheet.
+   Importing both unconditionally makes dark permanently win (equal
+   specificity, later order). Only classic is imported; the dark palette is
+   re-declared here under the host class toggled by MarkdownViewer.
+   Display-only: aligned to VS Code Dark+ / GitHub-dark preview. */
+.md-crepe-host.md-crepe-dark .milkdown {
+  --crepe-color-background: #1e1e1e;
+  --crepe-color-on-background: #d4d4d4;
+  --crepe-color-surface: #161b22;
+  --crepe-color-surface-low: #252526;
+  --crepe-color-on-surface: #d4d4d4;
+  --crepe-color-on-surface-variant: #858585;
+  --crepe-color-outline: #3c3c3c;
+  --crepe-color-primary: #3794ff;
+  --crepe-color-secondary: #252526;
+  --crepe-color-on-secondary: #d4d4d4;
+  --crepe-color-inverse: #d4d4d4;
+  --crepe-color-on-inverse: #1e1e1e;
+  --crepe-color-inline-code: #d4d4d4;
+  --crepe-color-error: #f48771;
+  --crepe-color-hover: #2a2d2e;
+  --crepe-color-selected: #264f78;
+  --crepe-color-inline-area: rgba(110, 118, 129, 0.25);
+
+  --crepe-base-font-size: 14px;
+  --crepe-font-title:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif;
+  --crepe-font-default:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif;
+  --crepe-font-code:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'JetBrains Mono', monospace;
+
+  --crepe-shadow-1: 0px 1px 2px 0px rgba(0, 0, 0, 0.5), 0px 1px 3px 1px rgba(0, 0, 0, 0.4);
+  --crepe-shadow-2: 0px 1px 2px 0px rgba(0, 0, 0, 0.5), 0px 2px 6px 2px rgba(0, 0, 0, 0.4);
+}
+
+.md-crepe-host {
+  height: 100%;
+  width: 100%;
+  /* This class lives on the INNER scroll div (see MarkdownViewer:
+     outer .crepe-mount only flexes + clips, inner .crepe-scroll scrolls).
+     It must stay `overflow-y: auto` — never merge it back onto the outer
+     `.crepe-mount` (which is `overflow: hidden` and would win the cascade
+     and lock long documents to exactly one viewport). */
+  overflow-y: auto;
+  overflow-x: hidden;
+  outline: none;
+}
+
+.md-crepe-host .milkdown {
+  /* Natural height so the host scrolls: a fixed `height: 100%` pins the
+     editor to exactly one viewport and clips everything below the fold. */
+  min-height: 100%;
+}
+
+.md-crepe-host .milkdown .ProseMirror {
+  min-height: 100%;
+  padding: 32px 32px 64px;
+  outline: none;
+  font-size: var(--editor-font-size, 14px);
+  line-height: var(--editor-line-height, 1.6);
+  /* P3-10: hardcoded Primer values → workbench vars with identical fallback,
+     so custom themes/accents follow without logic changes. */
+  color: var(--md-foreground, #24292f);
+  background: var(--wb-editor-background, #ffffff);
+  /* Cursor / VS Code preview stack: system sans first, then app-bundled
+     CJK faces (Noto Sans SC / fontsource), then generic fallbacks. Keeps
+     CJK混排 consistent instead of falling back per-glyph. */
+  font-family: var(
+    --editor-font-family,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans SC',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    Helvetica,
+    Arial,
+    sans-serif
+  );
+  /*
+   * Gutter guarantee for the floating block handle (+68px wide, 16px
+   * offset → needs ~86px on the block's left; symmetric 88px each side).
+   * Official Crepe reserves 120px horizontal padding, so floating-ui's
+   * flip() never fires there. Our centered %-width column (standard 95%)
+   * left only ~2.5% gutters in medium windows, making flip()
+   * deterministically park the handle on the RIGHT edge — where
+   * overflow-x clips the drag grip and leaves a lone `+`. Capping the
+   * measure keeps both gutters usable, so the handle stays left exactly
+   * like upstream; flip() remains as the narrow-window fallback.
+   */
+  /* P2-6: Cursor preview caps at 980px; 48rem (~768px) wraps tables/code
+     too eagerly on wide screens. 54rem (~864px) keeps the 176px block-handle
+     gutter intact while reading like Cursor. --editor-max-width still wins. */
+  max-width: min(var(--editor-max-width, 54rem), calc(100% - 176px));
+  margin: 0 auto;
+}
+
+/* ── Cursor typography: sans 600 headings, GitHub scale ──────────
+   Upstream classic uses Georgia serif 2.625em/400 (the "粗犷" source).
+   Cursor uses system sans 600 with 2/1.5/1.25 scale + h1/h2 bottom rule.
+   Headings inherit --editor-font-family so the serif user setting still
+   works (sans default → Cursor look). Higher specificity than upstream
+   reset.css (.md-crepe-host .milkdown .ProseMirror h1). */
+.md-crepe-host .milkdown .ProseMirror h1,
+.md-crepe-host .milkdown .ProseMirror h2,
+.md-crepe-host .milkdown .ProseMirror h3,
+.md-crepe-host .milkdown .ProseMirror h4,
+.md-crepe-host .milkdown .ProseMirror h5,
+.md-crepe-host .milkdown .ProseMirror h6 {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-heading-fg, #1f2328);
+  padding: 0;
+  margin: 24px 0 16px;
+}
+.md-crepe-host .milkdown .ProseMirror h1 {
+  font-size: 2em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--md-heading-border, var(--md-border, #d0d7de));
+}
+.md-crepe-host .milkdown .ProseMirror h2 {
+  font-size: 1.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--md-heading-border, var(--md-border, #d0d7de));
+}
+.md-crepe-host .milkdown .ProseMirror h3 {
+  font-size: 1.25em;
+}
+.md-crepe-host .milkdown .ProseMirror h4 {
+  font-size: 1em;
+}
+.md-crepe-host .milkdown .ProseMirror h5 {
+  font-size: 0.875em;
+}
+.md-crepe-host .milkdown .ProseMirror h6 {
+  font-size: 0.85em;
+  color: var(--color-blockquote, #57606a);
+}
+
+.md-crepe-host .milkdown .ProseMirror p {
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 1em;
+  line-height: inherit;
+}
+/* P3-9: GitHub/Cursor collapses outer margins so the first block sits on
+   the 32px container padding and the last block on the 64px bottom pad.
+   Also accounts for any leading decoration/widget divs (e.g. virtual cursor,
+   ghost text, or gap cursor) so selection/deselection never shifts top margin. */
+.md-crepe-host .milkdown .ProseMirror > h1:first-child,
+.md-crepe-host .milkdown .ProseMirror > h2:first-child,
+.md-crepe-host .milkdown .ProseMirror > h3:first-child,
+.md-crepe-host .milkdown .ProseMirror > h4:first-child,
+.md-crepe-host .milkdown .ProseMirror > h5:first-child,
+.md-crepe-host .milkdown .ProseMirror > h6:first-child,
+.md-crepe-host .milkdown .ProseMirror > p:first-child,
+.md-crepe-host .milkdown .ProseMirror > blockquote:first-child,
+.md-crepe-host .milkdown .ProseMirror > ul:first-child,
+.md-crepe-host .milkdown .ProseMirror > ol:first-child,
+.md-crepe-host .milkdown .ProseMirror > pre:first-child,
+.md-crepe-host .milkdown .ProseMirror > hr:first-child,
+.md-crepe-host .milkdown .ProseMirror > .milkdown-code-block:first-child,
+.md-crepe-host .milkdown .ProseMirror > .milkdown-table-block:first-child,
+.md-crepe-host .milkdown .ProseMirror > .prosemirror-virtual-cursor + *,
+.md-crepe-host .milkdown .ProseMirror > [class*="cursor"] + *,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + h1,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + h2,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + h3,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + h4,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + h5,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + h6,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + p,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + blockquote,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + ul,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + ol,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + pre,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + hr,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + .milkdown-code-block,
+.md-crepe-host .milkdown .ProseMirror > div:first-child + .milkdown-table-block {
+  margin-top: 0 !important;
+}
+.md-crepe-host .milkdown .ProseMirror > :last-child {
+  margin-bottom: 0;
+}
+.md-crepe-host .milkdown .ProseMirror strong {
+  font-weight: 600;
+}
+.md-crepe-host .milkdown .ProseMirror a {
+  color: var(--md-link, #0969da);
+  text-decoration: none;
+}
+.md-crepe-host .milkdown .ProseMirror a:hover {
+  text-decoration: underline;
+}
+.md-crepe-host .milkdown .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--md-border, #d0d7de);
+  background: none;
+  height: 0;
+  padding: 0;
+  margin: 24px 0;
+}
+.md-crepe-host .milkdown .ProseMirror ul,
+.md-crepe-host .milkdown .ProseMirror ol {
+  padding-left: 2em;
+  margin: 0 0 16px;
+}
+.md-crepe-host .milkdown .ProseMirror li p {
+  margin: 0 0 4px;
+}
+.md-crepe-host .milkdown .ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+/* P0-1: inline math must read as body text like Cursor, not primary blue.
+   Upstream latex.css forces var(--crepe-color-primary) which is now link
+   blue #0969da. Display-only override; edit popup keeps code font. */
+.md-crepe-host .milkdown span[data-type='math_inline'] {
+  color: inherit;
+}
+.md-crepe-host.md-crepe-dark .milkdown span[data-type='math_inline'] {
+  color: inherit;
+}
+
+/* ── Blockquote: Cursor grey rail ─────────────────────────────────
+   Upstream: padding-left 40px + 4px rounded ::before bar (airy/rough).
+   Cursor: 0 1em + .25em solid border, grey text, no background. */
+.md-crepe-host .milkdown .ProseMirror blockquote {
+  margin: 0 0 16px;
+  padding: 0 1em;
+  border-left: 0.25em solid var(--md-blockquote-border, var(--md-border, #d0d7de));
+  color: var(--color-blockquote, #57606a);
+  background: transparent;
+}
+.md-crepe-host .milkdown .ProseMirror blockquote::before {
+  display: none;
+}
+
+/* ── Inline code: kill the red pill ───────────────────────────────
+   Upstream: #ba1a1a on beige (the most "刺眼" diff in Image 10 vs 9).
+   Cursor: #24292f on rgba(175,184,193,.2), 6px radius, 85%. */
+.md-crepe-host .milkdown .ProseMirror code {
+  color: var(--md-code-fg, #24292f);
+  background: var(--md-code-bg, rgba(175, 184, 193, 0.2));
+  font-family:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'JetBrains Mono', monospace;
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  font-size: 85%;
+  line-height: 1.45;
+  display: inline;
+  white-space: break-spaces;
+  word-break: break-word;
+}
+.md-crepe-host .milkdown .ProseMirror pre {
+  background: var(--md-code-block-bg, #f6f8fa);
+  border-radius: 6px;
+  padding: 16px;
+  margin: 16px 0;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+.md-crepe-host .milkdown .ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 85%;
+  display: inline;
+}
+
+.md-crepe-host .milkdown .ProseMirror code,
+.md-crepe-host .milkdown .ProseMirror pre,
+.md-crepe-host .milkdown-code-block .cm-editor,
+.md-crepe-host .milkdown-code-block .cm-content {
+  font-family:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'JetBrains Mono', 'Noto Sans SC',
+    monospace;
+}
+
+/* ── Code block: Cursor grey card, no line numbers ───────────────
+   Upstream: beige #fff8f4, padding 8px 20px 20px, no radius, CodeMirror
+   gutters + language picker + Edit/Hide pill buttons (Image 2 rough).
+   Cursor (Image 6/8): uniform #f6f8fa, 6px radius, 16px padding, plain
+   mono, no chrome. Display-only: hide gutters via CSS, restyle chrome,
+   remap oneDark tokens to GitHub-light. Behavior (edit/picker) untouched. */
+.md-crepe-host .milkdown .milkdown-code-block {
+  display: block;
+  position: relative;
+  background: var(--md-code-block-bg, #f6f8fa);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.md-crepe-host .milkdown .milkdown-code-block.selected {
+  outline: 1px solid var(--md-link, #0969da);
+}
+.md-crepe-host .milkdown .milkdown-code-block .cm-editor {
+  background: transparent;
+  outline: none !important;
+  /* 跟正文走：默认 14px 下约 12px（0.86），用户缩放正文时代码同步 */
+  font-size: calc(var(--editor-font-size, 14px) * 0.86);
+  line-height: 1.45;
+}
+.md-crepe-host .milkdown .milkdown-code-block .cm-content {
+  background: transparent;
+  color: var(--md-code-fg, #24292f);
+  caret-color: var(--md-link, #0969da);
+}
+.md-crepe-host .milkdown .milkdown-code-block .cm-gutters {
+  display: none;
+}
+.md-crepe-host .milkdown .milkdown-code-block .cm-line {
+  padding: 0;
+}
+.md-crepe-host .milkdown .milkdown-code-block .cm-activeLine {
+  background: rgba(175, 184, 193, 0.15);
+}
+/* text 块划选发黑根因：oneDark 以 EditorView.theme 在运行时注入
+   `.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground`
+   且用 backgroundColor，顺序在我们样式之后、同等特异度下后来者胜。
+   此处用更深的 selectionLayer 链 + background/background-color 双写 +
+   !important 压过，与正文划选同色。 */
+.md-crepe-host .milkdown .milkdown-code-block .cm-editor .cm-selectionLayer .cm-selectionBackground,
+.md-crepe-host
+  .milkdown
+  .milkdown-code-block
+  .cm-editor.cm-focused
+  > .cm-scroller
+  > .cm-selectionLayer
+  .cm-selectionBackground,
+.md-crepe-host .milkdown .milkdown-code-block .cm-selectionBackground,
+.md-crepe-host .milkdown .milkdown-code-block .cm-content ::selection,
+.md-crepe-host .milkdown .milkdown-code-block ::selection {
+  background: var(--wb-doc-selection, #c6e1ff) !important;
+  background-color: var(--wb-doc-selection, #c6e1ff) !important;
+}
+/* P0-2: oneDark (JS-fixed) → GitHub-light full token map, light only.
+   oneDarkHighlightStyle emits tok-* for every lezer tag; partial coverage
+   leaves chalky/coral/cyan light-on-light unreadable. Exhaustive here,
+   mapped to --syntax-code-* (vscode-light) with hardcoded fallback.
+   Dark keeps oneDark untouched. Behavior (theme object) unchanged. */
+.md-crepe-host .milkdown .milkdown-code-block .tok-keyword,
+.md-crepe-host .milkdown .milkdown-code-block .tok-operatorKeyword,
+.md-crepe-host .milkdown .milkdown-code-block .tok-modifier,
+.md-crepe-host .milkdown .milkdown-code-block .tok-annotation,
+.md-crepe-host .milkdown .milkdown-code-block .cm-keyword {
+  color: var(--syntax-code-keyword, #8250df);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-string,
+.md-crepe-host .milkdown .milkdown-code-block .tok-inserted,
+.md-crepe-host .milkdown .milkdown-code-block .tok-character,
+.md-crepe-host .milkdown .milkdown-code-block .tok-attributeValue,
+.md-crepe-host .milkdown .milkdown-code-block .tok-regexp,
+.md-crepe-host .milkdown .milkdown-code-block .tok-special,
+.md-crepe-host .milkdown .milkdown-code-block .tok-processingInstruction,
+.md-crepe-host .milkdown .milkdown-code-block .cm-string {
+  color: var(--syntax-code-string, #0a3069);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-number,
+.md-crepe-host .milkdown .milkdown-code-block .tok-bool,
+.md-crepe-host .milkdown .milkdown-code-block .tok-atom,
+.md-crepe-host .milkdown .milkdown-code-block .tok-constant,
+.md-crepe-host .milkdown .milkdown-code-block .tok-standard,
+.md-crepe-host .milkdown .milkdown-code-block .tok-color,
+.md-crepe-host .milkdown .milkdown-code-block .cm-number,
+.md-crepe-host .milkdown .milkdown-code-block .cm-atom {
+  color: var(--syntax-code-number, #0550ae);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-propertyName,
+.md-crepe-host .milkdown .milkdown-code-block .tok-attributeName,
+.md-crepe-host .milkdown .milkdown-code-block .tok-macroName,
+.md-crepe-host .milkdown .milkdown-code-block .cm-property {
+  color: var(--syntax-code-property, #953800);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-comment,
+.md-crepe-host .milkdown .milkdown-code-block .tok-meta,
+.md-crepe-host .milkdown .milkdown-code-block .cm-comment,
+.md-crepe-host .milkdown .milkdown-code-block .cm-meta {
+  color: var(--syntax-code-comment, #6e7781);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-operator,
+.md-crepe-host .milkdown .milkdown-code-block .tok-separator,
+.md-crepe-host .milkdown .milkdown-code-block .tok-escape,
+.md-crepe-host .milkdown .milkdown-code-block .tok-punctuation,
+.md-crepe-host .milkdown .milkdown-code-block .cm-operator {
+  color: var(--syntax-code-operator, #57606a);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-function,
+.md-crepe-host .milkdown .milkdown-code-block .tok-labelName,
+.md-crepe-host .milkdown .milkdown-code-block .cm-function {
+  color: var(--syntax-code-function, #8250df);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-typeName,
+.md-crepe-host .milkdown .milkdown-code-block .tok-className,
+.md-crepe-host .milkdown .milkdown-code-block .tok-namespace,
+.md-crepe-host .milkdown .milkdown-code-block .tok-self,
+.md-crepe-host .milkdown .milkdown-code-block .tok-tag,
+.md-crepe-host .milkdown .milkdown-code-block .cm-type,
+.md-crepe-host .milkdown .milkdown-code-block .cm-tag {
+  color: var(--syntax-code-tag, #116329);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-url,
+.md-crepe-host .milkdown .milkdown-code-block .tok-link,
+.md-crepe-host .milkdown .milkdown-code-block .cm-link,
+.md-crepe-host .milkdown .milkdown-code-block .cm-url {
+  color: var(--md-link, #0969da);
+  text-decoration: underline;
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-variableName,
+.md-crepe-host .milkdown .milkdown-code-block .tok-name,
+.md-crepe-host .milkdown .milkdown-code-block .tok-definition,
+.md-crepe-host .milkdown .milkdown-code-block .tok-changed {
+  color: var(--md-code-fg, #24292f);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-heading {
+  color: var(--md-code-fg, #24292f);
+  font-weight: 600;
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-strong {
+  font-weight: 600;
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-emphasis {
+  font-style: italic;
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-strikethrough {
+  text-decoration: line-through;
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-quote {
+  color: var(--syntax-code-comment, #6e7781);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tok-invalid,
+.md-crepe-host .milkdown .milkdown-code-block .tok-deleted {
+  color: var(--crepe-color-error, #b91c1c);
+}
+.md-crepe-host .milkdown .milkdown-code-block .tools .language-button {
+  background: var(--crepe-color-secondary, #eaeef2);
+  color: var(--crepe-color-on-surface-variant, #57606a);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.md-crepe-host .milkdown .milkdown-code-block .tools .tools-button-group button {
+  background: var(--crepe-color-secondary, #eaeef2);
+  color: var(--crepe-color-on-surface-variant, #57606a);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.md-crepe-host .milkdown .milkdown-code-block .tools .tools-button-group button:first-child,
+.md-crepe-host .milkdown .milkdown-code-block .tools .tools-button-group button:last-child {
+  border-radius: 6px;
+}
+.md-crepe-host .milkdown .milkdown-code-block .milkdown-code-block-placeholder {
+  font-size: calc(var(--editor-font-size, 14px) * 0.86);
+  line-height: 1.45;
+}
+.md-crepe-host .milkdown .milkdown-code-block .preview-panel .preview-label {
+  color: var(--color-blockquote, #57606a);
+}
+.md-crepe-host .milkdown .milkdown-code-block .preview-panel .preview-divider {
+  background: var(--md-border, #d0d7de);
+  opacity: 1;
+}
+
+/* ── Table: Cursor rounded card + grey header ─────────────────────
+   Upstream: 1px outline-20% border, 4px 16px padding, no header, square.
+   Cursor (Image 5/7): header #f6f8fa 600, cell 6px 13px, outer 6px radius.
+   P1-3: wrapper owns the single outer 1px; inner table uses separate model
+   with right+bottom dividers only so the outer edge never doubles and the
+   6px corners are not poked through by square cells. Display-only. */
+.md-crepe-host .milkdown .milkdown-table-block {
+  margin: 16px 0;
+  border: 1px solid var(--md-border, #d0d7de);
+  border-radius: 6px;
+  overflow: auto;
+  background: var(--wb-editor-background, #ffffff);
+}
+.md-crepe-host .milkdown .milkdown-table-block table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: none;
+  width: 100%;
+  margin: 0;
+  /* 1em = 跟正文走：用户在设置里放大/缩小正文时表格同步缩放 */
+  font-size: 1em;
+}
+.md-crepe-host .milkdown .milkdown-table-block th,
+.md-crepe-host .milkdown .milkdown-table-block td {
+  border: none !important;
+  border-right: 1px solid var(--md-border, #d0d7de) !important;
+  border-bottom: 1px solid var(--md-border, #d0d7de) !important;
+  padding: 6px 13px !important;
+  text-align: left;
+  background: transparent;
+}
+.md-crepe-host .milkdown .milkdown-table-block tr > th:last-child,
+.md-crepe-host .milkdown .milkdown-table-block tr > td:last-child {
+  border-right: none !important;
+}
+.md-crepe-host .milkdown .milkdown-table-block tr:last-child > th,
+.md-crepe-host .milkdown .milkdown-table-block tr:last-child > td {
+  border-bottom: none !important;
+}
+.md-crepe-host .milkdown .milkdown-table-block th {
+  background: var(--md-table-header-bg, #f6f8fa);
+  font-weight: 600;
+}
+/* 表格行底空隙根因：单元格内容被 ProseMirror 包成 <p>，沿用了正文
+   `margin: 0 0 16px`，而之前的 `:last-child` 清零只对 ProseMirror 直属
+   子节点生效，td/th 内的末段 16px + 6px 底垫 = 每行底部约 22px 空白。
+   此处用更高特异度的 cell 作用域收紧：多段间距 8px，末子归零，顶部对齐。 */
+.md-crepe-host .milkdown .ProseMirror td,
+.md-crepe-host .milkdown .ProseMirror th {
+  vertical-align: top;
+  line-height: 1.5;
+}
+.md-crepe-host .milkdown .ProseMirror td p,
+.md-crepe-host .milkdown .ProseMirror th p {
+  margin: 0 0 8px;
+  padding: 0;
+}
+.md-crepe-host .milkdown .ProseMirror td > :last-child,
+.md-crepe-host .milkdown .ProseMirror th > :last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0;
+}
+.md-crepe-host .milkdown .milkdown-table-block .selectedCell::after {
+  background-color: var(--wb-doc-selection, #c6e1ff);
+  opacity: 0.4;
+}
+
+/* ── List: Cursor native rhythm ───────────────────────────────────
+   P1-4: upstream label is 32px tall with 24px right-aligned marker; task
+   boxes are unstyled divs. Cursor reads as 16px native rhythm. Only sizes,
+   borders and fills change; list DOM/behavior untouched. */
+.md-crepe-host .milkdown .milkdown-list-item-block li {
+  gap: 6px;
+}
+.md-crepe-host .milkdown .milkdown-list-item-block li .label-wrapper {
+  color: var(--color-blockquote, #57606a);
+  height: 25px;
+  width: 24px;
+}
+.md-crepe-host .milkdown .milkdown-list-item-block li .label-wrapper .label {
+  height: 25px;
+  padding: 0;
+}
+.md-crepe-host .milkdown .milkdown-list-item-block li .label-wrapper svg {
+  fill: var(--color-blockquote, #57606a);
+  width: 16px;
+  height: 16px;
+}
+.md-crepe-host .milkdown .milkdown-list-item-block li .label-wrapper .checked,
+.md-crepe-host .milkdown .milkdown-list-item-block li .label-wrapper .unchecked {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--md-border, #d0d7de);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: var(--wb-editor-background, #ffffff);
+}
+.md-crepe-host .milkdown .milkdown-list-item-block li .label-wrapper .checked {
+  background: var(--md-link, #0969da);
+  border-color: var(--md-link, #0969da);
+  color: var(--wb-editor-background, #ffffff);
+}
+.md-crepe-host .milkdown .milkdown-list-item-block li .label-wrapper .checked svg {
+  fill: var(--wb-editor-background, #ffffff);
+  width: 12px;
+  height: 12px;
+}
+.md-crepe-host .milkdown .milkdown-list-item-block li .label-wrapper .unchecked svg {
+  width: 12px;
+  height: 12px;
+}
+.md-crepe-host .milkdown .milkdown-list-item-block li .label-wrapper .readonly {
+  opacity: 0.6;
+}
+
+/* P2-8: floating chrome contrast. Upstream toolbar/block-handle icons use
+   outline #d0d7de which is near-invisible on white; Cursor reads as grey
+   icons + blue active. Display-only fills; layout/position untouched. */
+.md-crepe-host .milkdown .milkdown-toolbar .toolbar-item svg,
+.md-crepe-host .milkdown .milkdown-block-handle .operation-item svg,
+.md-crepe-host .milkdown .milkdown-slash-menu li svg {
+  color: var(--color-blockquote, #57606a);
+  fill: var(--color-blockquote, #57606a);
+}
+.md-crepe-host .milkdown .milkdown-toolbar .toolbar-item.active svg {
+  color: var(--md-link, #0969da);
+  fill: var(--md-link, #0969da);
+}
+.md-crepe-host .milkdown .milkdown-toolbar .divider {
+  background: var(--md-border, #d0d7de);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-toolbar .toolbar-item svg,
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-block-handle .operation-item svg,
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-slash-menu li svg {
+  color: var(--color-blockquote, #858585);
+  fill: var(--color-blockquote, #858585);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-toolbar .toolbar-item.active svg {
+  color: var(--md-link, #3794ff);
+  fill: var(--md-link, #3794ff);
+}
+
+/* ── Selection / cursor polish ──────────────────────────────────── */
+.md-crepe-host .milkdown .ProseMirror *::selection {
+  background: var(--wb-doc-selection, #c6e1ff);
+}
+.md-crepe-host .milkdown .ProseMirror .ProseMirror-selectednode {
+  background: rgba(198, 225, 255, 0.55);
+}
+
+/* ── Search match highlights (visible without editor focus) ─────── */
+.md-crepe-host .milkdown .ProseMirror .search-match {
+  background: rgba(234, 179, 8, 0.35);
+  border-radius: 2px;
+}
+.md-crepe-host .milkdown .ProseMirror .search-match-active {
+  background: rgba(249, 115, 22, 0.7);
+  outline: 1px solid rgba(249, 115, 22, 0.9);
+  border-radius: 2px;
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror .search-match {
+  background: rgba(234, 179, 8, 0.3);
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror .search-match-active {
+  background: rgba(249, 115, 22, 0.65);
+  outline: 1px solid rgba(249, 115, 22, 0.95);
+}
+
+.md-ghost-text {
+  opacity: 0.45;
+  pointer-events: none;
+  white-space: pre-wrap;
+  color: var(--wb-editor-foreground, #d4d4d4);
+}
+
+/* Pending ghost (Ctrl+Space / Ctrl+K waiting for first tokens): spinner
+   ring + pulsing dots anchored exactly at the caret by the widget itself —
+   the best position by construction. Pure CSS, no JS/DOM change. */
+.md-ghost-text-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-style: normal;
+  opacity: 1;
+  color: var(--wb-accent, #0969da);
+  animation: md-ghost-pulse 1.2s ease-in-out infinite;
+}
+
+.md-ghost-text-pending::before {
+  content: '';
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--wb-accent, #0969da) 25%, transparent);
+  border-top-color: var(--wb-accent, #0969da);
+  animation: md-ghost-spin 0.8s linear infinite;
+}
+
+@keyframes md-ghost-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes md-ghost-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.md-mermaid-preview {
+  padding: 16px;
+  overflow: auto;
+  background: var(--md-code-block-bg, #f6f8fa);
+  border-radius: 6px;
+}
+
+.md-mermaid-preview svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.md-wiki-link {
+  color: var(--md-link, #0969da);
+  cursor: pointer;
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+.md-wiki-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Dark: Cursor / VS Code preview ───────────────────────────────
+   Display-only mirror of the light tune. oneDark tokens are left alone
+   here (dark-on-dark already readable). */
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror {
+  color: var(--md-foreground, #d4d4d4);
+  background: var(--wb-editor-background, #1e1e1e);
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror h1,
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror h2,
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror h3,
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror h4,
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror h5 {
+  color: var(--color-heading-fg, #d4d4d4);
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror h1,
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror h2 {
+  border-bottom-color: var(--md-heading-border, var(--md-border, #3c3c3c));
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror h6 {
+  color: var(--color-blockquote, #858585);
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror a,
+.md-crepe-host.md-crepe-dark .md-wiki-link {
+  color: var(--md-link, #3794ff);
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror hr {
+  border-top-color: var(--md-border, #3c3c3c);
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror blockquote {
+  border-left-color: var(--md-blockquote-border, var(--md-border, #3c3c3c));
+  color: var(--color-blockquote, #858585);
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror code {
+  color: var(--md-code-fg, #d4d4d4);
+  background: var(--md-code-bg, rgba(110, 118, 129, 0.25));
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror pre,
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block,
+.md-crepe-host.md-crepe-dark .md-mermaid-preview {
+  background: var(--md-code-block-bg, #161b22);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block .cm-content {
+  color: var(--md-code-fg, #d4d4d4);
+  caret-color: var(--md-link, #3794ff);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block .cm-activeLine {
+  background: rgba(110, 118, 129, 0.15);
+}
+/* P2-7: dark code chrome was left bright (light selection/buttons). Full
+   mirror so dark code reads like Cursor dark preview. */
+.md-crepe-host.md-crepe-dark
+  .milkdown
+  .milkdown-code-block
+  .cm-editor
+  .cm-selectionLayer
+  .cm-selectionBackground,
+.md-crepe-host.md-crepe-dark
+  .milkdown
+  .milkdown-code-block
+  .cm-editor.cm-focused
+  > .cm-scroller
+  > .cm-selectionLayer
+  .cm-selectionBackground,
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block .cm-selectionBackground,
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block .cm-content ::selection,
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block ::selection {
+  background: var(--wb-doc-selection, #264f78) !important;
+  background-color: var(--wb-doc-selection, #264f78) !important;
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block .tools .language-button,
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block .tools .tools-button-group button {
+  background: var(--crepe-color-surface-low, #252526);
+  color: var(--crepe-color-on-surface-variant, #858585);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block .preview-panel .preview-label {
+  color: var(--color-blockquote, #858585);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block .preview-panel .preview-divider {
+  background: var(--md-border, #3c3c3c);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-code-block .milkdown-code-block-placeholder {
+  color: var(--color-blockquote, #858585);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-list-item-block li .label-wrapper {
+  color: var(--color-blockquote, #858585);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-list-item-block li .label-wrapper svg {
+  fill: var(--color-blockquote, #858585);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-list-item-block li .label-wrapper .checked,
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-list-item-block li .label-wrapper .unchecked {
+  border-color: var(--md-border, #3c3c3c);
+  background: var(--wb-editor-background, #1e1e1e);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-list-item-block li .label-wrapper .checked {
+  background: var(--md-link, #3794ff);
+  border-color: var(--md-link, #3794ff);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-table-block {
+  background: var(--wb-editor-background, #1e1e1e);
+  border-color: var(--md-border, #3c3c3c);
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-table-block th,
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-table-block td {
+  border-color: var(--md-border, #3c3c3c) !important;
+}
+.md-crepe-host.md-crepe-dark .milkdown .milkdown-table-block th {
+  background: var(--md-table-header-bg, #252526);
+}
+.md-crepe-host.md-crepe-dark .milkdown .ProseMirror img {
+  border-radius: 0;
+}
+
+.md-crepe-host.md-typewriter .ProseMirror {
+  padding-bottom: 40vh;
+}
+
+.md-crepe-host.md-focus-mode .ProseMirror > *:not(:focus-within) {
+  opacity: 0.35;
+  transition: opacity 0.15s ease;
+}
+
+/* ── Slash Menu Unified Style & Compact Height (Aligned with Screenshot 2) ── */
+.md-crepe-host .milkdown-slash-menu {
+  max-height: 380px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.08), 0 1px 4px 0 rgba(0, 0, 0, 0.04);
+  border: 1px solid color-mix(in srgb, var(--crepe-color-outline, #d0d7de) 35%, transparent);
+  background: var(--crepe-color-surface, #ffffff);
+}
+
+.md-crepe-host.md-crepe-dark .milkdown-slash-menu,
+.md-crepe-dark .milkdown-slash-menu {
+  border-color: color-mix(in srgb, var(--crepe-color-outline, #3c3c3c) 80%, transparent);
+  box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.35);
+  background: var(--crepe-color-surface, #1e1e1e);
+}
+
+/* AI Pinned Header at Top of Slash Menu */
+.nexus-slash-ai-header {
+  padding: 6px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-bottom: 1px solid color-mix(in srgb, var(--crepe-color-outline, #d0d7de), transparent 85%);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(168, 85, 247, 0.08) 100%);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  flex-shrink: 0;
+}
+
+.md-crepe-host.md-crepe-dark .nexus-slash-ai-header,
+.md-crepe-dark .nexus-slash-ai-header {
+  border-bottom-color: color-mix(in srgb, var(--crepe-color-outline, #3c3c3c), transparent 75%);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16) 0%, rgba(168, 85, 247, 0.16) 100%);
+}
+
+.nexus-slash-ai-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  transition: all 0.15s ease;
+  user-select: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nexus-slash-ai-item:hover {
+  background: color-mix(in srgb, var(--crepe-color-primary, #0969da), transparent 90%);
+  border-color: color-mix(in srgb, var(--crepe-color-primary, #0969da), transparent 70%);
+}
+
+.md-crepe-host.md-crepe-dark .nexus-slash-ai-item:hover,
+.md-crepe-dark .nexus-slash-ai-item:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(129, 140, 248, 0.4);
+}
+
+.nexus-slash-ai-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.14);
+  flex-shrink: 0;
+}
+
+.nexus-slash-ai-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.md-crepe-host.md-crepe-dark .nexus-slash-ai-icon,
+.md-crepe-dark .nexus-slash-ai-icon {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.3);
+}
+
+.nexus-slash-ai-label {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--crepe-color-on-surface, #24292f);
+  letter-spacing: -0.01em;
+}
+
+.md-crepe-host.md-crepe-dark .nexus-slash-ai-label,
+.md-crepe-dark .nexus-slash-ai-label {
+  color: var(--crepe-color-on-surface, #d4d4d4);
+}
+
+.nexus-slash-ai-badge {
+  font-size: 11px;
+  font-family: var(--crepe-font-code, monospace);
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--crepe-color-on-surface-variant, #57606a);
+  background: color-mix(in srgb, var(--crepe-color-outline, #d0d7de), transparent 70%);
+  border: 1px solid color-mix(in srgb, var(--crepe-color-outline, #d0d7de), transparent 50%);
+}
+
+.md-crepe-host.md-crepe-dark .nexus-slash-ai-badge,
+.md-crepe-dark .nexus-slash-ai-badge {
+  color: var(--crepe-color-on-surface-variant, #858585);
+  background: color-mix(in srgb, var(--crepe-color-outline, #3c3c3c), transparent 60%);
+  border-color: color-mix(in srgb, var(--crepe-color-outline, #3c3c3c), transparent 40%);
+}
+
+/* Compact Tab Bar in Slash Menu */
+.md-crepe-host .milkdown-slash-menu .tab-group {
+  padding: 6px 8px 0;
+  flex-shrink: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--crepe-color-outline, #d0d7de), transparent 85%);
+}
+
+.md-crepe-host .milkdown-slash-menu .tab-group ul {
+  padding: 2px 4px;
+  gap: 6px;
+}
+
+.md-crepe-host .milkdown-slash-menu .tab-group ul li {
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  line-height: 18px;
+  color: var(--crepe-color-outline, #57606a);
+}
+
+.md-crepe-host .milkdown-slash-menu .tab-group ul li.selected {
+  font-weight: 600;
+  color: var(--crepe-color-on-surface, #24292f);
+}
+
+.md-crepe-host.md-crepe-dark .milkdown-slash-menu .tab-group ul li.selected {
+  color: var(--crepe-color-on-surface, #e6edf3);
+}
+
+/* Compact Scrollable Items in Slash Menu */
+.md-crepe-host .milkdown-slash-menu .menu-groups {
+  max-height: 200px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 2px 6px 6px;
+  overscroll-behavior: contain;
+}
+
+.md-crepe-host .milkdown-slash-menu .menu-groups .menu-group h6 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 16px;
+  padding: 6px 8px 3px;
+  text-transform: uppercase;
+  color: var(--crepe-color-outline, #57606a);
+}
+
+.md-crepe-host .milkdown-slash-menu .menu-groups .menu-group li {
+  min-width: 190px;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.md-crepe-host .milkdown-slash-menu .menu-groups .menu-group li svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.md-crepe-host .milkdown-slash-menu .menu-groups .menu-group li > span {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}

@@ -1,0 +1,191 @@
+/**
+ * Print stylesheet — injected when exporting to HTML/PDF.
+ *
+ * Product doc §6.7: Chinese typography-optimized print layout.
+ * Applied alongside the active editor theme CSS.
+ *
+ * Features:
+ *  - Max-width page constraint for readability
+ *  - CJK-aware line breaking and punctuation handling
+ *  - Code block overflow protection
+ *  - Table column preservation
+ *  - Image max-width containment
+ */
+
+@media print {
+  /* ── Page setup ─────────────────────────────────────────────── */
+  @page {
+    size: A4;
+    margin: 2cm 2.5cm;
+  }
+
+  body {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #1a1a1a;
+    background: white;
+  }
+
+  /* ── CJK typography ─────────────────────────────────────────── */
+  :lang(zh),
+  :lang(zh-CN) {
+    text-spacing-trim: trim-start;
+    text-autospace: ideograph-alpha ideograph-numeric;
+    hanging-punctuation: first allow-end;
+    word-break: break-all;
+    overflow-wrap: break-word;
+  }
+
+  /* ── Headings ───────────────────────────────────────────────── */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    page-break-after: avoid;
+    break-after: avoid;
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: 1.8em;
+    border-bottom: 1px solid #d0d7de;
+    padding-bottom: 0.3em;
+  }
+  h2 {
+    font-size: 1.5em;
+    border-bottom: 1px solid #d0d7de;
+    padding-bottom: 0.2em;
+  }
+  h3 {
+    font-size: 1.3em;
+  }
+  h4 {
+    font-size: 1.1em;
+  }
+
+  /* ── Code blocks ────────────────────────────────────────────── */
+  pre {
+    background: #f8f9fa !important;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 10px 14px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 9pt;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-all;
+    page-break-inside: avoid;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.9em;
+  }
+
+  /* ── Tables ─────────────────────────────────────────────────── */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    page-break-inside: avoid;
+  }
+
+  th,
+  td {
+    border: 1px solid #d0d7de;
+    padding: 6px 13px;
+    text-align: left;
+    font-size: 10pt;
+  }
+
+  th {
+    background: #f6f8fa;
+    font-weight: 600;
+  }
+
+  /* ── Images ─────────────────────────────────────────────────── */
+  img {
+    max-width: 100%;
+    height: auto;
+    page-break-inside: avoid;
+  }
+
+  /* ── Links (show URL) ───────────────────────────────────────── */
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: #6b7280;
+  }
+
+  /* ── Avoid breaks ───────────────────────────────────────────── */
+  blockquote,
+  figure,
+  .math-block {
+    page-break-inside: avoid;
+  }
+
+  /* ── Footnotes ──────────────────────────────────────────────── */
+  .footnotes {
+    font-size: 9pt;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1em;
+    margin-top: 2em;
+  }
+
+  /* ── Hide interactive elements ──────────────────────────────── */
+  .md-widget button,
+  .md-code-header button,
+  .grid-toolbar {
+    display: none !important;
+  }
+
+  /* ── Milkdown Crepe chrome (never print toolbars/handles/pickers) ──
+     Class names mirror packages/crepe theme/common/*.css: floating UI is
+     absolutely positioned anyway, but code-block toolbars, image captions
+     inputs, placeholders and AI panels are in-flow and must be hidden. */
+  .milkdown-toolbar,
+  .milkdown-block-handle,
+  .milkdown-slash-menu,
+  .milkdown-link-preview,
+  .milkdown-link-edit,
+  .milkdown-code-block .tools,
+  .milkdown-code-block .language-picker,
+  .milkdown-code-block .cm-panel,
+  .milkdown-image-block .operation,
+  .milkdown-image-block .operation-item,
+  .milkdown-image-block .uploader,
+  .milkdown-image-block .link-importer,
+  .milkdown-image-block .caption-input,
+  .milkdown-image-block .image-edit,
+  .milkdown-image-block .image-resize-handle,
+  .milkdown-image-inline .operation,
+  .milkdown-image-inline .uploader,
+  .milkdown-latex-inline-edit,
+  .milkdown-ai-instruction,
+  .milkdown-ai-streaming-indicator,
+  .milkdown-ai-diff-actions,
+  .milkdown-diff-controls,
+  .milkdown-diff-controls-block,
+  .milkdown .crepe-placeholder::before {
+    display: none !important;
+  }
+
+  /* Code content still prints (only its toolbar row is hidden above). */
+  .milkdown-code-block {
+    border: 1px solid #d0d7de;
+    page-break-inside: avoid;
+  }
+
+  /* ── Mermaid diagrams ───────────────────────────────────────── */
+  .mermaid-error {
+    border: 1px dashed #f87171;
+    background: #fef2f2;
+    padding: 8px;
+  }
+}

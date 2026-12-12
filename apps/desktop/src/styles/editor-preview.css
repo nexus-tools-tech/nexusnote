@@ -1,0 +1,52 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Editor Preview — surviving rules for the plain-text/code TextViewer
+   (CodeMirror 6) plus the print stylesheet.
+   ──────────────────────────────────────────────────────────────────────
+   NOTE: the old '@nexus-note/editor' Markdown Live Preview engine was
+   removed (Milkdown Crepe in 'packages/nexus-engine' is the Markdown
+   editor now). All Live Preview widget rules ('.md-*', '.tok-*',
+   '.cm-md-*', '.cm-table-*') were deleted with it — do NOT add
+   Markdown rules here; Markdown styling lives in 'crepe-host.css'.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* TextViewer (source-mode) scroller font — the only non-print,
+   non-CJK rule left from the old sheet. */
+.text-viewer .cm-editor .cm-scroller {
+  font-family: var(--md-font-family-mono, var(--font-mono));
+}
+
+.text-viewer .cm-editor .cm-content {
+  font-family: inherit;
+  text-spacing-trim: trim-start;
+  font-kerning: var(--cjk-punctuation-kerning, normal);
+  font-feature-settings:
+    'kern' 1,
+    'liga' 1;
+}
+
+@supports not (text-spacing-trim: trim-start) {
+  .text-viewer .cm-editor .cm-content {
+    word-spacing: var(--cjk-latin-spacing, 0.05em);
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  .header,
+  .sidebar,
+  .editor-toolbar,
+  .tab-bar,
+  .find-replace-bar,
+  .toolbar,
+  .text-viewer .cm-gutters {
+    display: none !important;
+  }
+  .text-viewer .cm-editor .cm-scroller {
+    max-width: 100%;
+  }
+  .text-viewer .cm-editor .cm-content {
+    padding: 0;
+  }
+}

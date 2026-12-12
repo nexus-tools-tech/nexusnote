@@ -1,0 +1,95 @@
+name: NexusNote Release & Dispatch
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  oss-leak-guard:
+    name: Open-Source Leak & License Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Apache-2.0, TRADEMARKS.md, and zero leaks
+        run: |
+          set -e
+          test -f LICENSE
+          test -f TRADEMARKS.md
+          grep -q "Apache License" LICENSE
+          test -z "$(git ls-files third-party-code)"
+          PATTERN='execute-api|lambda-url|pbithxqiu7|ofhmsu3r|sentry\.io|ingest\.us\.sentry\.io|nexustools-website-static|s3\.us-east-2\.amazonaws\.com|994899741408|E2Q1NJKAR65EQA|1fced18bd39d|nexustools-sdk|NexusTools-shared|nexustools-commercial|platform_attest|app_attest|nexus_device_attestation|f3e1265c5051b29aaac294bfb2331a04|(TAURI_SIGNING_PRIVATE_KEY|PHOTONIX_UPDATE_SIGNING_KEY|NEXUSTOOLS_CONFIG_KEY)=["'\'']?[A-Za-z0-9+/=_-]{8,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |OPENSSH )?PRIVATE KEY'
+          if git grep -n -E "$PATTERN" -- ':!.github/workflows/*' ':!.githooks/*' ':!node_modules'; then
+            echo "ERROR: Forbidden commercial/internal string detected in OSS release tag!"
+            exit 1
+          fi
+
+  publish-oss-release:
+    name: Build & Publish OSS Release (Windows)
+    needs: oss-leak-guard
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm prepare:pdfium
+      - run: pnpm --filter @nexus-note/desktop build
+      - run: npx tauri build --no-bundle
+      - name: Scan release binary for commercial leaks
+        shell: pwsh
+        run: |
+          $bin = "src-tauri/target/release/NexusNote.exe"
+          $text = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($bin))
+          foreach ($needle in @('sentry.io', 'execute-api', 'lambda-url', 'nexustools-website-static')) {
+            if ($text.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+              throw "Forbidden commercial string '$needle' found in $bin"
+            }
+          }
+          Write-Host "Binary leak scan passed: $bin"
+      - name: Package OSS portable archive (avoid NSIS filename collision with Official edition)
+        shell: pwsh
+        run: |
+          $stage = "dist/nexusnote-oss"
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item -Force src-tauri/target/release/NexusNote.exe $stage
+          if (Test-Path src-tauri/binaries/pdfium.dll) { Copy-Item -Force src-tauri/binaries/pdfium.dll $stage }
+          Copy-Item -Force LICENSE, TRADEMARKS.md, README.md $stage
+          Compress-Archive -Path "$stage/*" -DestinationPath "dist/nexusnote-oss-${{ github.ref_name }}-windows-x64.zip" -Force
+      - name: Upload OSS GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/nexusnote-oss-${{ github.ref_name }}-windows-x64.zip
+          generate_release_notes: true
+
+  dispatch-official-release:
+    name: Dispatch Commercial Official Release
+    needs: publish-oss-release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger nexustools-commercial build
+        env:
+          GH_TOKEN: ${{ secrets.NEXUSTOOLS_GH_TOKEN }}
+          OSS_REF: ${{ github.ref_name }}
+          OSS_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "NEXUSTOOLS_GH_TOKEN not configured; skipping commercial dispatch."
+            exit 0
+          fi
+          gh api repos/nexustools-tech/nexustools-commercial/dispatches \
+            -f event_type=release-nexusnote \
+            -F "client_payload[oss_ref]=$OSS_REF" \
+            -F "client_payload[oss_sha]=$OSS_SHA"

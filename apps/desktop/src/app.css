@@ -1,0 +1,13 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Base — minimal global reset
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Body and #root styles live in workbench.css (tokenized with --wb-* variables).
+   This file only contains truly global overrides. */
+
+/* Smooth font rendering — applies everywhere */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
