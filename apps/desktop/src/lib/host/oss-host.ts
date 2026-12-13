@@ -60,7 +60,7 @@ export const hostExtension: ToolHostExtension = {
     if (explicit) return { kind: 'ready', endpoint: explicit };
     return {
       kind: 'external-only',
-      releasesUrl: 'https://github.com/nexustools-tech/nexusnote/releases',
+      releasesUrl: 'https://github.com/nexus-tools-tech/nexusnote/releases',
     };
   },
 };

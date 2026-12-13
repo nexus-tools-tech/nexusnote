@@ -13,7 +13,7 @@ describe('OSS host BYOK hint & updater boundary', () => {
     const status = ossHost.getUpdaterEndpointStatus();
     expect(status.kind).toBe('external-only');
     if (status.kind === 'external-only') {
-      expect(status.releasesUrl).toContain('nexustools-tech/nexusnote/releases');
+      expect(status.releasesUrl).toContain('nexus-tools-tech/nexusnote/releases');
     }
   });
 });

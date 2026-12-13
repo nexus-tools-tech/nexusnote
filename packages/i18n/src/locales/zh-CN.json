@@ -611,7 +611,7 @@
   "gridTableEditor.removeCol": "− 列",
   "gridTableEditor.title": "表格编辑器",
   "help.about": "关于",
-  "help.aboutMessage": "NexusNote v{version}\n\n本地优先的 Markdown 实时预览编辑器\n\n开源仓库：https://github.com/nexustools-tech/nexusnote\n基于 Apache License 2.0 协议开源。",
+  "help.aboutMessage": "NexusNote v{version}\n\n本地优先的 Markdown 实时预览编辑器\n\n开源仓库：https://github.com/nexus-tools-tech/nexusnote\n基于 Apache License 2.0 协议开源。",
   "help.keyboardShortcuts": "键盘快捷键",
   "image.original": "原图",
   "image.preview": "预览",

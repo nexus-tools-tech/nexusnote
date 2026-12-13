@@ -22,7 +22,7 @@ describe('OSS hostExtension contract', () => {
     const status = ossHost.getUpdaterEndpointStatus();
     expect(status.kind).toBe('external-only');
     if (status.kind === 'external-only') {
-      expect(status.releasesUrl).toBe('https://github.com/nexustools-tech/nexusnote/releases');
+      expect(status.releasesUrl).toBe('https://github.com/nexus-tools-tech/nexusnote/releases');
     }
   });
 });

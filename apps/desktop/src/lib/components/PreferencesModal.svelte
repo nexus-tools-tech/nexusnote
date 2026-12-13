@@ -558,9 +558,9 @@
           {#if !updaterAdapter || !updater || updaterStatus.kind === 'external-only'}
             <SettingRow
               label={t('preferences.updatesTitle')}
-              hint={updaterStatus.kind === 'external-only' ? updaterStatus.releasesUrl : 'https://github.com/nexustools-tech/nexusnote/releases'}
+              hint={updaterStatus.kind === 'external-only' ? updaterStatus.releasesUrl : 'https://github.com/nexus-tools-tech/nexusnote/releases'}
             >
-              {@const releasesHref = updaterStatus.kind === 'external-only' ? updaterStatus.releasesUrl : 'https://github.com/nexustools-tech/nexusnote/releases'}
+              {@const releasesHref = updaterStatus.kind === 'external-only' ? updaterStatus.releasesUrl : 'https://github.com/nexus-tools-tech/nexusnote/releases'}
               <div class="update-actions">
                 <button
                   type="button"

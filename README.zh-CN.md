@@ -4,11 +4,11 @@
 
 **基于 Tauri v2、Rust 与 Svelte 5 构建的本地优先、AI 原生 Markdown 与 PDF 文档工作台。**
 
-隶属 **[NexusTools](https://nexustools.tech/?utm_source=github&utm_medium=readme_zh&utm_campaign=nexusnote)** 开源开发者工具生态 · **[GitHub Organization](https://github.com/nexustools-tech)** · [English README](README.md)
+隶属 **[NexusTools](https://nexustools.tech/?utm_source=github&utm_medium=readme_zh&utm_campaign=nexusnote)** 开源开发者工具生态 · **[GitHub Organization](https://github.com/nexus-tools-tech)** · [English README](README.md)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![GitHub Release](https://img.shields.io/github/v/release/nexustools-tech/nexusnote)](https://github.com/nexustools-tech/nexusnote/releases)
-[![Downloads](https://img.shields.io/github/downloads/nexustools-tech/nexusnote/total)](https://github.com/nexustools-tech/nexusnote/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/nexus-tools-tech/nexusnote)](https://github.com/nexus-tools-tech/nexusnote/releases)
+[![Downloads](https://img.shields.io/github/downloads/nexus-tools-tech/nexusnote/total)](https://github.com/nexus-tools-tech/nexusnote/releases)
 [![Installers](https://img.shields.io/badge/Download-Signed%20Installers-emerald)](https://nexustools.tech/apps/nexusnote/?utm_source=github&utm_medium=readme_badge_zh&utm_campaign=nexusnote)
 
 </div>
@@ -84,8 +84,8 @@ pnpm build
 
 | 工具 | 简介 | 技术栈 | 开源仓库 |
 |---|---|---|---|
-| **Photonix** | 超高速 250MB+ 大文件 AI 文本、Markdown 与代码编辑器 | Rust + GPUI | [nexustools-tech/photonix](https://github.com/nexustools-tech/photonix) |
-| **NexusNote** | 本地优先、AI 原生 Markdown 与 PDF 文档工作台 | Tauri v2 + Rust + Svelte 5 | [nexustools-tech/nexusnote](https://github.com/nexustools-tech/nexusnote) |
+| **Photonix** | 超高速 250MB+ 大文件 AI 文本、Markdown 与代码编辑器 | Rust + GPUI | [nexus-tools-tech/photonix](https://github.com/nexus-tools-tech/photonix) |
+| **NexusNote** | 本地优先、AI 原生 Markdown 与 PDF 文档工作台 | Tauri v2 + Rust + Svelte 5 | [nexus-tools-tech/nexusnote](https://github.com/nexus-tools-tech/nexusnote) |
 
 前往 **[nexustools.tech](https://nexustools.tech/?utm_source=github&utm_medium=readme_zh&utm_campaign=nexusnote)** 探索全套工具与签名安装包。
 

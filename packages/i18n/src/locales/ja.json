@@ -611,7 +611,7 @@
   "gridTableEditor.removeCol": "− 列",
   "gridTableEditor.title": "テーブルエディター",
   "help.about": "バージョン情報",
-  "help.aboutMessage": "NexusNote v{version}\n\nローカルファーストの Markdown エディタ\n\nリポジトリ: https://github.com/nexustools-tech/nexusnote\nApache License 2.0 の下でライセンスされています。",
+  "help.aboutMessage": "NexusNote v{version}\n\nローカルファーストの Markdown エディタ\n\nリポジトリ: https://github.com/nexus-tools-tech/nexusnote\nApache License 2.0 の下でライセンスされています。",
   "help.keyboardShortcuts": "キーボードショートカット",
   "image.original": "オリジナル",
   "image.preview": "プレビュー",
