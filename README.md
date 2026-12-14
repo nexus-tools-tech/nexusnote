@@ -4,7 +4,7 @@
 
 **Local-first, AI-native Markdown & PDF document workbench built with Tauri v2, Rust, and Svelte 5.**
 
-Part of the **[NexusTools](https://nexustools.tech/?utm_source=github&utm_medium=readme&utm_campaign=nexusnote)** open developer toolkit · **[GitHub Organization](https://github.com/nexus-tools-tech)**
+Part of the **[NexusTools](https://nexustools.tech/?utm_source=github&utm_medium=readme&utm_campaign=nexusnote)** open developer toolkit · **[GitHub (@nexus-tools-tech)](https://github.com/nexus-tools-tech)**
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/nexus-tools-tech/nexusnote)](https://github.com/nexus-tools-tech/nexusnote/releases)
